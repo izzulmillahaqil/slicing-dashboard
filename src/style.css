@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+
+  /* Daftarkan palet warna utama dari Figma di sini */
+  --color-brand-primary: #3b82f6;
+  --color-brand-dark: #1e293b;
+  --color-bg-main: #f8fafc;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-main);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
