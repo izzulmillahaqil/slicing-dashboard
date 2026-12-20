@@ -22,6 +22,7 @@ const emit = defineEmits(['toggle-sidebar', 'update:searchQuery', 'open-settings
     <!-- Baris Utama (Mobile: hamburger | judul tengah | avatar, Desktop: judul kiri) -->
     <div class="flex items-center justify-between lg:justify-start">
       <button
+        type="button"
         @click="emit('toggle-sidebar')"
         class="rounded-lg p-1.5 text-brand-dark hover:bg-bg-main lg:hidden"
         aria-label="Open menu"
@@ -35,10 +36,10 @@ const emit = defineEmits(['toggle-sidebar', 'update:searchQuery', 'open-settings
 
       <!-- Avatar khusus Mobile -->
       <button
+        type="button"
         class="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-brand-primary/10 text-xs font-bold text-brand-primary lg:hidden"
         aria-label="Profile"
       >
-        <!-- Ganti dengan <img src="@/assets/avatar.png" class="h-full w-full object-cover" /> -->
         CR
       </button>
     </div>
@@ -61,6 +62,7 @@ const emit = defineEmits(['toggle-sidebar', 'update:searchQuery', 'open-settings
 
       <!-- Tombol Settings (Desktop & Tablet) -->
       <button
+        type="button"
         @click="emit('open-settings')"
         class="hidden h-[50px] w-[50px] shrink-0 items-center justify-center rounded-full bg-bg-main text-text-secondary transition-colors hover:bg-border-light lg:flex"
         aria-label="Setting"
@@ -70,6 +72,7 @@ const emit = defineEmits(['toggle-sidebar', 'update:searchQuery', 'open-settings
 
       <!-- Tombol Notifikasi (Desktop & Tablet) -->
       <button
+        type="button"
         class="hidden h-[50px] w-[50px] shrink-0 items-center justify-center rounded-full bg-bg-main text-accent-pink transition-colors hover:bg-border-light lg:flex"
         aria-label="Notifications"
       >
@@ -78,10 +81,10 @@ const emit = defineEmits(['toggle-sidebar', 'update:searchQuery', 'open-settings
 
       <!-- Avatar User (Desktop & Tablet) -->
       <button
+        type="button"
         class="hidden h-[56px] w-[56px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-primary/10 text-sm font-bold text-brand-primary ring-2 ring-transparent transition-all hover:ring-brand-primary/30 lg:flex"
         aria-label="Profile"
       >
-        <!-- Ganti dengan <img src="@/assets/avatar.png" class="h-full w-full object-cover" /> -->
         CR
       </button>
     </div>

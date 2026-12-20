@@ -120,6 +120,7 @@ const handleSelectMenu = (menuId) => {
                   My Cards
                 </h2>
                 <button
+                  type="button"
                   @click="handleSelectMenu('credit-cards')"
                   class="text-[14px] font-semibold text-brand-dark transition-colors hover:text-brand-primary xl:text-[17px]"
                 >

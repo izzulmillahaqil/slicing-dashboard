@@ -28,7 +28,7 @@ const iconMap = {
       <div
         v-for="stat in stats"
         :key="stat.id"
-        class="flex items-center gap-4 rounded-[25px] bg-white px-5 py-5 xl:px-6 xl:py-6"
+        class="flex items-center gap-4 rounded-[25px] bg-white p-5 xl:p-6"
       >
         <div
           :class="[
@@ -61,7 +61,7 @@ const iconMap = {
         <div class="overflow-x-auto">
           <table class="w-full min-w-[720px] border-collapse text-left">
             <thead>
-              <tr class="border-b border-border-light text-[13px] font-medium text-text-secondary xl:text-[15px]">
+              <tr class="border-b border-border-light text-[13px] text-text-secondary xl:text-[15px]">
                 <th class="py-3 pr-4 font-medium">SL No</th>
                 <th class="py-3 pr-4 font-medium">Loan Money</th>
                 <th class="py-3 pr-4 font-medium">Left to repay</th>

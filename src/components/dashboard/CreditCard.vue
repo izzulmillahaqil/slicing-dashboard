@@ -37,7 +37,7 @@ const isPrimary = computed(() => props.card.variant === 'primary')
           </p>
         </div>
 
-        <!-- Ikon Chip Kartu (ganti dengan SVG export Figma jika perlu) -->
+        <!-- Ikon Chip Kartu -->
         <svg
           class="h-7 w-7 shrink-0 xl:h-9 xl:w-9"
           viewBox="0 0 36 36"

@@ -56,7 +56,6 @@ const iconMap = {
     <!-- Area Logo Bankku. (tanpa garis border bawah) -->
     <div class="flex h-20 items-center justify-between px-8 lg:h-[90px]">
       <div class="flex items-center gap-2.5">
-        <!-- Ganti dengan <img src="@/assets/logo.svg" /> hasil export Figma -->
         <CreditCard class="h-7 w-7 text-brand-primary" :stroke-width="2.5" />
         <span class="text-[24px] font-extrabold tracking-tight text-brand-dark">
           Bankku.
@@ -64,6 +63,7 @@ const iconMap = {
       </div>
 
       <button
+        type="button"
         @click="emit('close')"
         class="rounded-lg p-1.5 text-text-inactive hover:bg-bg-main hover:text-brand-dark lg:hidden"
         aria-label="Close sidebar"
@@ -77,6 +77,7 @@ const iconMap = {
       <button
         v-for="item in sidebarMenus"
         :key="item.id"
+        type="button"
         @click="emit('select-menu', item.id)"
         :class="[
           'group relative flex h-[54px] w-full items-center gap-5 px-9 text-[16px] font-medium transition-colors duration-200',
