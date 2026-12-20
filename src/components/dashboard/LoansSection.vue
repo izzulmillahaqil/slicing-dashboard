@@ -12,6 +12,7 @@ defineProps({
   },
 })
 
+const emit = defineEmits(['repay'])
 const iconMap = {
   User,
   Briefcase,
@@ -72,37 +73,47 @@ const iconMap = {
             </thead>
 
             <tbody class="divide-y divide-[#f2f4f7] text-[13px] text-[#232323] xl:text-[15px]">
-              <tr v-for="loan in loans" :key="loan.slNo">
-                <td class="py-3.5 pr-4">{{ loan.slNo }}</td>
-                <td class="py-3.5 pr-4">{{ loan.loanMoney }}</td>
-                <td class="py-3.5 pr-4">{{ loan.leftToRepay }}</td>
-                <td class="py-3.5 pr-4">{{ loan.duration }}</td>
-                <td class="py-3.5 pr-4">{{ loan.interestRate }}</td>
-                <td class="py-3.5 pr-4">{{ loan.installment }}</td>
-                <td class="py-3.5 text-right">
-                  <button
-                    type="button"
-                    :class="[
-                      'rounded-full border px-6 py-1.5 text-[13px] font-medium transition-colors xl:text-[14px]',
-                      loan.isHighlighted
-                        ? 'border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white'
-                        : 'border-[#232323] text-[#232323] hover:border-brand-primary hover:text-brand-primary',
-                    ]"
-                  >
-                    Repay
-                  </button>
-                </td>
-              </tr>
+              <template v-if="loans.length > 0">
+                <tr v-for="loan in loans" :key="loan.slNo">
+                  <td class="py-3.5 pr-4">{{ loan.slNo }}</td>
+                  <td class="py-3.5 pr-4">{{ loan.loanMoney }}</td>
+                  <td class="py-3.5 pr-4">{{ loan.leftToRepay }}</td>
+                  <td class="py-3.5 pr-4">{{ loan.duration }}</td>
+                  <td class="py-3.5 pr-4">{{ loan.interestRate }}</td>
+                  <td class="py-3.5 pr-4">{{ loan.installment }}</td>
+                  <td class="py-3.5 text-right">
+                    <button
+                      type="button"
+                      @click="emit('repay', `Pembayaran pinjaman ${loan.slNo} (${loan.installment}) berhasil!`)"
+                      :class="[
+                        'rounded-full border px-6 py-1.5 text-[13px] font-medium transition-colors xl:text-[14px]',
+                        loan.isHighlighted
+                          ? 'border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white'
+                          : 'border-[#232323] text-[#232323] hover:border-brand-primary hover:text-brand-primary',
+                      ]"
+                    >
+                      Repay
+                    </button>
+                  </td>
+                </tr>
 
-              <!-- Baris Total -->
-              <tr class="font-semibold text-[#fe5c73]">
-                <td class="pt-4 pr-4">Total</td>
-                <td class="pt-4 pr-4">$125,0000</td>
-                <td class="pt-4 pr-4">$750,000</td>
-                <td class="pt-4 pr-4"></td>
-                <td class="pt-4 pr-4"></td>
-                <td class="pt-4 pr-4">$50,000 / month</td>
-                <td class="pt-4"></td>
+                <!-- Baris Total -->
+                <tr class="font-semibold text-[#fe5c73]">
+                  <td class="pt-4 pr-4">Total</td>
+                  <td class="pt-4 pr-4">$125,0000</td>
+                  <td class="pt-4 pr-4">$750,000</td>
+                  <td class="pt-4 pr-4"></td>
+                  <td class="pt-4 pr-4"></td>
+                  <td class="pt-4 pr-4">$50,000 / month</td>
+                  <td class="pt-4"></td>
+                </tr>
+              </template>
+
+              <!-- Empty State jika pencarian kosong -->
+              <tr v-else>
+                <td colspan="7" class="py-10 text-center text-sm text-text-secondary">
+                  Data pinjaman tidak ditemukan.
+                </td>
               </tr>
             </tbody>
           </table>

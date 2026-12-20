@@ -1,4 +1,15 @@
 <script setup>
+const emit = defineEmits(['transfer'])
+
+const handleSend = () => {
+  const target = props.contacts.find((c) => c.id === selectedContactId.value) || props.contacts[0]
+  if (!amount.value) {
+    emit('transfer', 'Masukkan nominal transfer terlebih dahulu.')
+    return
+  }
+  emit('transfer', `Transfer $${amount.value} ke ${target.name} berhasil!`)
+}
+
 import { ChevronRight, Send } from 'lucide-vue-next'
 
 defineProps({

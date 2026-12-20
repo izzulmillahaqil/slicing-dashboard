@@ -9,6 +9,8 @@ defineProps({
   },
 })
 
+const emit = defineEmits(['save'])
+
 const activeTab = ref('edit-profile')
 
 const tabs = [
@@ -51,13 +53,12 @@ const twoFactorAuth = ref(true)
     <!-- TAB 1: Edit Profile -->
     <form
       v-if="activeTab === 'edit-profile'"
-      @submit.prevent
+      @submit.prevent="emit('save', 'Profil berhasil diperbarui!')"
       class="mt-8 flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-12"
     >
       <!-- Avatar + Tombol Edit Pensil -->
       <div class="flex justify-center lg:justify-start">
         <div class="relative h-[110px] w-[110px] shrink-0 lg:h-[130px] lg:w-[130px]">
-          <!-- Ganti dengan <img src="@/assets/avatar.png" class="h-full w-full rounded-full object-cover" /> -->
           <div
             class="flex h-full w-full items-center justify-center rounded-full bg-brand-primary/10 text-2xl font-bold text-brand-primary"
           >
@@ -185,7 +186,11 @@ const twoFactorAuth = ref(true)
     </form>
 
     <!-- TAB 2: Preferences -->
-    <form v-else-if="activeTab === 'preferences'" @submit.prevent class="mt-8 space-y-7">
+    <form
+      v-else-if="activeTab === 'preferences'"
+      @submit.prevent="emit('save', 'Preferensi berhasil disimpan!')"
+      class="mt-8 space-y-7"
+    >
       <div class="grid grid-cols-1 gap-x-7 gap-y-5 md:grid-cols-2">
         <div>
           <label class="mb-2 block text-[13px] text-[#232323] sm:text-[15px]">Currency</label>
@@ -280,7 +285,7 @@ const twoFactorAuth = ref(true)
         </div>
       </div>
 
-      <div class="pt-4 flex justify-end">
+      <div class="flex justify-end pt-4">
         <button
           type="submit"
           class="h-[46px] w-full rounded-[15px] bg-brand-primary px-16 text-[15px] font-medium text-white transition-colors hover:bg-brand-blue sm:h-[50px] sm:w-auto sm:text-[16px]"
@@ -291,7 +296,11 @@ const twoFactorAuth = ref(true)
     </form>
 
     <!-- TAB 3: Security -->
-    <form v-else @submit.prevent class="mt-8 space-y-7">
+    <form
+      v-else
+      @submit.prevent="emit('save', 'Pengaturan keamanan berhasil diperbarui!')"
+      class="mt-8 space-y-7"
+    >
       <div>
         <h3 class="mb-4 text-[15px] font-medium text-brand-dark sm:text-[17px]">
           Two-factor Authentication
@@ -342,7 +351,7 @@ const twoFactorAuth = ref(true)
         </div>
       </div>
 
-      <div class="pt-4 flex justify-end">
+      <div class="flex justify-end pt-4">
         <button
           type="submit"
           class="h-[46px] w-full rounded-[15px] bg-brand-primary px-16 text-[15px] font-medium text-white transition-colors hover:bg-brand-blue sm:h-[50px] sm:w-auto sm:text-[16px]"
@@ -352,4 +361,4 @@ const twoFactorAuth = ref(true)
       </div>
     </form>
   </div>
-</template> 
+</template>
