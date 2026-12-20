@@ -2,8 +2,8 @@
 
 Dashboard perbankan responsif yang dibangun menggunakan **Vue 3 (Composition API)** dan **Tailwind CSS v4**.
 
-## Live Demo
-- URL: *(isi link Vercel/Netlify setelah deploy)*
+## Hasil Deploy
+- URL: *https://slicing-dashboard.vercel.app/*
 
 ## Tech Stack
 - **Framework:** Vue 3 + Vite
