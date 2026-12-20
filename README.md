@@ -1,5 +1,30 @@
-# Vue 3 + Vite
+# Bankku. — Financial Dashboard
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Dashboard perbankan responsif yang dibangun menggunakan **Vue 3 (Composition API)** dan **Tailwind CSS v4**.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+## Live Demo
+- URL: *(isi link Vercel/Netlify setelah deploy)*
+
+## Tech Stack
+- **Framework:** Vue 3 + Vite
+- **Styling:** Tailwind CSS v4
+- **Icons:** Lucide Vue Next
+- **Charts:** Chart.js (`vue-chartjs`)
+
+## Fitur Utama
+- **Overview Dashboard:** My Cards, Recent Transactions, Weekly Activity Chart, Expense Statistics Chart, Quick Transfer, dan Balance History Chart.
+- **Loans:** Ringkasan statistik pinjaman & tabel Active Loans dengan tombol aksi *Repay*.
+- **Settings:** 3 tab interaktif (*Edit Profile*, *Preferences*, dan *Security*) lengkap dengan toggle switch.
+- **Interaktivitas:** Real-time search/filter dengan *empty state*, *skeleton loading* saat perpindahan menu, dan sistem notifikasi *toast* global.
+- **Responsif:** Mendukung tampilan Desktop, Tablet, hingga Mobile (dilengkapi *mobile sidebar drawer*).
+
+## Cara Menjalankan di Lokal
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Jalankan development server
+npm run dev
+
+# 3. Build untuk production
+npm run build
